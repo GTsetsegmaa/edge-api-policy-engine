@@ -38,7 +38,7 @@ public class EdgePolicy {
     }
 
     /*
-     * TODO (Stage 1): Per-IP token-bucket rate limiter.
+     * IMPLEMENTED (my code), Stage 1: Per-IP token-bucket rate limiter.
      * - Look up 'ip' in 'buckets'. If absent, create a new TokenBucket starting
      *   full (tokens = bucketCapacity, lastMs = nowMs).
      * - Otherwise, compute elapsedSec = Math.max(0.0, (nowMs - lastMs) / 1000.0),
@@ -63,7 +63,7 @@ public class EdgePolicy {
     }
 
     /*
-     * TODO (Stage 2): Authentication and BOLA ownership check.
+     * IMPLEMENTED (my code), Stage 2: Authentication and BOLA ownership check.
      * - Return "UNAUTHENTICATED" if token is null, "-", or not in 'tokens'.
      * - Parse path segments after leading '/'. Valid routes start with "users"
      *   or "orders" and have a non-empty second segment (<owner>). Otherwise
@@ -97,7 +97,7 @@ public class EdgePolicy {
     }
 
     /*
-     * TODO (Stage 3): Positive-allowlist schema validation.
+     * IMPLEMENTED (my code), Stage 3: Positive-allowlist schema validation.
      * - For GET: return true only if body is null, empty, or "-".
      * - For POST to "/orders/...": body must contain semicolon-separated
      *   key=value pairs with no duplicate keys and ONLY the keys "item" and
@@ -142,7 +142,7 @@ public class EdgePolicy {
     }
 
     /*
-     * TODO (Stage 4): Evaluate the full defense-in-depth pipeline in order:
+     * IMPLEMENTED (my code), Stage 4: Evaluate the full defense-in-depth pipeline in order:
      * 1. allowRateLimit(req.ip, req.timestampMs) -> false => DENY 429 "RATE_LIMIT"
      * 2. checkAuthAndBola(req.token, req.path):
      *      "UNAUTHENTICATED" => DENY 401 "UNAUTHENTICATED"
