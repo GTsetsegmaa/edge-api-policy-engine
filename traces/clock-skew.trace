@@ -1,0 +1,16 @@
+# BUCKET applies to the whole trace (Main parses every line before evaluating).
+# Capacity 1, refill 1 token/s.
+BUCKET 1 1.0
+TOKEN tok_alice alice user
+
+# First request drains the bucket at t=5000.
+REQ 5000 10.0.2.1 tok_alice GET /users/alice
+# Clock steps back 1 s. elapsed = max(0, -1 s) = 0, so no negative refill -> 429.
+REQ 4000 10.0.2.1 tok_alice GET /users/alice
+# Known gap 3: the previous request also moved lastMs back to 4000, so at
+# t=5000 the bucket re-credits the 4000..5000 interval it already counted
+# and allows a request that a monotonic lastMs = max(lastMs, now) would deny.
+REQ 5000 10.0.2.1 tok_alice GET /users/alice
+# Normal refill afterwards: 0.5 s is not enough, 1.0 s is.
+REQ 5500 10.0.2.1 tok_alice GET /users/alice
+REQ 6000 10.0.2.1 tok_alice GET /users/alice

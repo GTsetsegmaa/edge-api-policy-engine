@@ -1,0 +1,8 @@
+ALLOW req=0 ip=10.0.0.1 user=alice method=POST path=/orders/alice status=200
+DENY req=1 ip=10.0.0.1 method=POST path=/orders/alice status=400 reason=SCHEMA_INVALID
+DENY req=2 ip=10.0.0.1 method=POST path=/orders/alice status=400 reason=SCHEMA_INVALID
+DENY req=3 ip=10.0.0.1 method=POST path=/orders/alice status=400 reason=SCHEMA_INVALID
+DENY req=4 ip=10.0.0.1 method=POST path=/orders/alice status=400 reason=SCHEMA_INVALID
+DENY req=5 ip=10.0.0.1 method=DELETE path=/orders/alice status=400 reason=SCHEMA_INVALID
+DENY req=6 ip=10.0.0.1 method=GET path=/users/alice/profile status=400 reason=SCHEMA_INVALID
+STATS total=7 allowed=1 denied=6 rate_limited=0 auth_denied=0 schema_denied=6

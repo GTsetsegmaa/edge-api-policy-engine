@@ -1,0 +1,8 @@
+DENY req=0 ip=10.0.0.1 method=GET path=/users/alice/profile status=401 reason=UNAUTHENTICATED
+DENY req=1 ip=10.0.0.1 method=GET path=/users/alice/profile status=401 reason=UNAUTHENTICATED
+DENY req=2 ip=10.0.0.1 method=GET path=/users/bob/profile status=403 reason=BOLA_FORBIDDEN
+DENY req=3 ip=10.0.0.2 method=POST path=/orders/alice status=403 reason=BOLA_FORBIDDEN
+DENY req=4 ip=10.0.0.1 method=GET path=/internal/metrics status=403 reason=UNKNOWN_ROUTE
+ALLOW req=5 ip=10.0.0.3 user=admin method=GET path=/users/bob/profile status=200
+ALLOW req=6 ip=10.0.0.1 user=alice method=GET path=/users/alice/profile status=200
+STATS total=7 allowed=2 denied=5 rate_limited=0 auth_denied=5 schema_denied=0

@@ -1,0 +1,6 @@
+ALLOW req=0 ip=10.0.0.1 user=alice method=GET path=/users/alice/profile status=200
+ALLOW req=1 ip=10.0.0.1 user=alice method=POST path=/orders/alice status=200
+ALLOW req=2 ip=10.0.0.2 user=bob method=GET path=/users/bob/profile status=200
+ALLOW req=3 ip=10.0.0.3 user=admin method=GET path=/users/bob/profile status=200
+ALLOW req=4 ip=10.0.0.1 user=alice method=POST path=/orders/alice status=200
+STATS total=5 allowed=5 denied=0 rate_limited=0 auth_denied=0 schema_denied=0
