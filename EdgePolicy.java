@@ -84,7 +84,7 @@ public class EdgePolicy {
         }
         String[] segs = path.substring(1).split("/", -1);
         if (segs.length < 2 
-                || !(segs[0].equals("users") || segs[0].equals("orders")) 
+                || !(segs[0].equals("users") || segs[0].equals("orders"))
                 || segs[1].isEmpty()) {
             return "UNKNOWN_ROUTE";
         }
@@ -117,24 +117,24 @@ public class EdgePolicy {
 
                 boolean seenItem = false;
                 boolean seenAmount = false;
-                
+
                 for (String pair : body.split(";", -1)) {
                     if (pair.matches("item=[A-Za-z0-9_-]{1,32}")) {
                         if (seenItem) return false;
                         seenItem = true;
-                } else if (pair.matches("amount=[+-]?[0-9]+")) {
-                    if (seenAmount) return false;
-                    seenAmount = true;
-                    try {
-                        int amount = Integer.parseInt(pair.substring(7));
-                        if (amount < 1 || amount > 10000) return false;
-                    } catch (NumberFormatException e) {
+                    } else if (pair.matches("amount=[+-]?[0-9]+")) {
+                        if (seenAmount) return false;
+                        seenAmount = true;
+                        try {
+                            int amount = Integer.parseInt(pair.substring(7));
+                            if (amount < 1 || amount > 10000) return false;
+                        } catch (NumberFormatException e) {
+                            return false;
+                        }
+                    } else {
                         return false;
                     }
-                } else {
-                    return false;
                 }
-            }
                 return seenItem && seenAmount;
             default:
                 return false;
